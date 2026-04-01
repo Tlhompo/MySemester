@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #a8edea, #d4fcf7);
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #6fcf97;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Report Issue</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+    <label for="category">Category:</label>
+    <select name="category" id="category" required>
+        <option value="">-- Select Issue --</option>
+        <option value="Water">Water</option>
+        <option value="Electricity">Electricity</option>
+        <option value="Road">Road</option>
+        <option value="Refuse">Refuse</option>
+    </select>
+
+    <br><br>
+
+    <label for="description">Description:</label>
+    <textarea name="description" id="description" rows="4" required></textarea>
+
+    <br><br>
+
+    <button type="submit">Submit</button>
+    </form>
+
+    <br>
+    <a href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>

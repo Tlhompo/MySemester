@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Issues</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #d4fcf7, #a8edea);
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .issue {
+            background: #ecfdf5;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Reported Issues</h2>
+
+    {% for issue in issues %}
+        <div class="issue">
+            <strong>{{ issue.category }}</strong><br>
+            {{ issue.description }}<br>
+            Status: <b>{{ issue.status }}</b>
+        </div>
+    {% empty %}
+        <p>No issues reported yet.</p>
+    {% endfor %}
+
+    <br>
+    <a href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>
